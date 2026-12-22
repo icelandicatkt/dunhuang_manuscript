@@ -1,0 +1,30 @@
+html.i18n-pending body {
+  visibility: hidden;
+}
+
+.nav .locale {
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid rgba(166, 64, 45, .5);
+  background: transparent;
+  color: var(--red);
+  font: 13px/1.2 Arial, sans-serif;
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+
+.nav .locale:hover,
+.nav .locale:focus-visible {
+  background: rgba(166, 64, 45, .08);
+}
+
+html[lang="en"] body {
+  font-family: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+}
+
+@media (max-width: 900px) {
+  .nav .locale {
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+}

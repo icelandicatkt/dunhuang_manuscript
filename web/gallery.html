@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+  <script>(function(){var lang='en';try{if(localStorage.getItem('scrollweave-lang')==='zh')lang='zh';}catch(e){}document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.documentElement.classList.add('i18n-pending');})();</script>
+  <link rel="stylesheet" href="static/i18n.css">
+  <script src="static/i18n-dict.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ScienceDB 残卷图库</title>
@@ -84,7 +87,8 @@
 
     const render = () => {
       const needle = query.value.trim().toLowerCase();
-      const visible = items.filter((item) => (group === 'all' || item.group === group) && (!needle || `${item.name} ${item.set} ${item.group}`.toLowerCase().includes(needle)));
+      const label = (value) => (window.ScrollWeaveI18n ? window.ScrollWeaveI18n.t(value) : value);
+      const visible = items.filter((item) => (group === 'all' || item.group === group) && (!needle || `${item.name} ${item.set} ${item.group} ${label(item.name)} ${label(item.set)} ${label(item.group)}`.toLowerCase().includes(needle)));
       grid.replaceChildren();
       visible.forEach((item) => {
         const card = document.createElement('button');
@@ -123,5 +127,5 @@
       .catch((error) => { count.textContent = error.message; });
   })();
   </script>
-</body>
+<script src="static/i18n.js"></script></body>
 </html>

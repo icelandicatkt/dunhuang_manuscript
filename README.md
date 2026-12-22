@@ -39,12 +39,20 @@ image.
 page API with saved replay images and the saved G2075 evidence sample. The
 demo does not load stitching or DiffHDR weights.
 
-The rejoin and restoration pages include **演示案例** buttons so visitors can
+The public pages open in English by default. The navigation button switches
+between English and Chinese, and the choice is stored in the browser as
+`scrollweave-lang`. Manuscript images and quoted scripture stay in Chinese.
+Project-made figures that carry interface labels use a separate English
+image, such as `rejoin_real_homologous.en.webp`, and switch back when the
+page is shown in Chinese.
+
+The rejoin and restoration pages include demo-case buttons so visitors can
 open saved results without uploading files. Homepage links
 `rejoin.html?demo=official-rejoin` and `restoration.html?demo=g2075-replay`
 start those cases directly. The gallery page also links the ScienceDB
 rejoin demos and the restoration replay. The history ending cards open the
-same saved demos.
+same saved demos. Search in the gallery matches both the original Chinese
+catalog labels and the English labels.
 
 ```bash
 PORT=8080 python main.py
