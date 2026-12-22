@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>智能缀合 · 预览</title>
+  <title>智能缀合 · ScrollWeave</title>
   <link rel="stylesheet" href="static/preview.css">
   <link rel="stylesheet" href="static/tool-journey.css">
-  <link rel="stylesheet" href="static/experience.css">
+  <link rel="stylesheet" href="static/experience.css?v=20261222e">
+  <link rel="stylesheet" href="static/demo-cases.css?v=20261222c">
 </head>
-<body>
+<body data-demo-page="rejoin">
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="scrollweave home"><span class="brand-mark" aria-hidden="true"><img src="assets/brand/scrollweave-mark.webp" alt=""></span><span class="brand-title">scrollweave</span></a>
-    <nav class="nav"><a href="index.html">首页</a><a href="history/index.html">藏经洞历史</a><a href="rejoin.html" aria-current="page">缀合</a><a href="restoration.html">复原</a><a href="about.html">关于我们</a><a class="locale" href="#">中文</a></nav>
+    <nav class="nav"><a href="index.html">首页</a><a href="history/index.html">藏经洞历史</a><a href="rejoin.html" aria-current="page">缀合</a><a href="restoration.html">复原</a><a href="about.html">关于我们</a><a href="gallery.html">残卷图库</a></nav>
   </header>
   <main class="journey-page journey-page--rejoin">
     <section class="journey-cover journey-cover--rejoin" aria-labelledby="cover-title">
@@ -25,7 +26,10 @@
         <h1 id="cover-title">智能缀合</h1>
         <p class="journey-cover__lead">从边缘形态到文献内容，重新寻找残卷之间可以被验证的连接。</p>
         <p class="journey-cover__detail">优先判断物理边缘，无法直接匹配时，再进入内容分析。</p>
-        <a class="journey-cta" href="#workspace" data-scroll-workspace>进入缀合工作台 <span aria-hidden="true">→</span></a>
+        <div class="cover-actions">
+          <a class="journey-cta" href="rejoin.html?demo=official-rejoin">打开演示案例 <span aria-hidden="true">→</span></a>
+          <a class="journey-cta journey-cta--ghost" href="#workspace" data-scroll-workspace>进入缀合工作台</a>
+        </div>
       </div>
     </section>
 
@@ -36,6 +40,18 @@
         <div class="journey-method__line" aria-hidden="true"></div>
         <article class="journey-method__step"><b>02</b><h3>内容匹配</h3><p>若边缘无法直接确认，则继续依据文字内容与文献关系寻找连接。</p></article>
       </div>
+    </section>
+
+    <section id="demo" class="demo-board" aria-labelledby="demo-title">
+      <div class="demo-board__head">
+        <div>
+          <p class="eyebrow">评委与参观演示</p>
+          <h2 id="demo-title">不用自己找图，直接打开演示案例。</h2>
+        </div>
+        <p>每个按钮都会放入对应残片，并展示保存的缀合结果。线上演示不重新跑模型，结果图来自项目保存样例或 ScienceDB 图库。</p>
+      </div>
+      <div class="demo-grid" data-demo-grid></div>
+      <p class="demo-status" data-demo-status>请选择一个演示案例，或在下方工作台自行放入两张残卷。</p>
     </section>
 
     <section id="workspace" class="journey-workspace" aria-labelledby="workspace-title">
@@ -52,6 +68,11 @@
           <button type="button" class="workbench-start-button" aria-label="上传残卷后开始" disabled>上传残卷后开始</button>
         </section>
       </div>
+      <div class="workbench-actions">
+        <button type="button" class="workbench-demo-button" data-demo-run>打开演示案例</button>
+        <button type="button" class="workbench-run-button" data-workbench-run>开始缀合分析</button>
+        <a class="workbench-demo-button" href="restoration.html?demo=g2075-replay">接着看复原演示</a>
+      </div>
     </section>
 
     <section class="experience-section rejoin-result experience-reveal" id="rejoin-inspector" aria-labelledby="rejoin-inspector-title" hidden>
@@ -65,10 +86,10 @@
           <p class="sample-note" data-sample-note hidden>判定、置信度、角度和报告里的数字都是保存样例，不是刚才两张图算出来的。</p>
           <div class="console-status"><i aria-hidden="true"></i><span data-rejoin-status>尚未开始</span><small data-rejoin-status-note>等待放入两张残卷</small></div>
           <dl class="console-metrics">
-            <div><dt>判定</dt><dd>同源匹配</dd></div>
-            <div><dt>置信度</dt><dd>99.9902%</dd></div>
-            <div><dt>旋转</dt><dd>0.117°</dd></div>
-            <div><dt>全景尺寸</dt><dd>1062 × 1134</dd></div>
+            <div><dt>判定</dt><dd data-metric="verdict">同源匹配</dd></div>
+            <div><dt>置信度</dt><dd data-metric="confidence">99.9902%</dd></div>
+            <div><dt>旋转</dt><dd data-metric="rotation">0.117°</dd></div>
+            <div><dt>全景尺寸</dt><dd data-metric="size">1062 × 1134</dd></div>
           </dl>
         </header>
 
@@ -92,14 +113,28 @@
         </footer>
 
         <div class="rejoin-report" id="rejoin-report" hidden>
-          <div class="report-verdict"><span>分析结论</span><strong>两片残卷具备高可信同源关系</strong><p>边缘形态和旋转校准形成稳定对应；文本内容只能作为辅助证据，不代替物理断边判断。</p></div>
-          <div class="report-confidence" aria-label="缀合置信度 99.9902%"><div><strong>99.9902</strong><span>%</span></div><small>匹配置信度</small></div>
+          <div class="report-verdict"><span>分析结论</span><strong data-report-title>两片残卷具备高可信同源关系</strong><p data-report-body>边缘形态和旋转校准形成稳定对应；文本内容只能作为辅助证据，不代替物理断边判断。</p></div>
+          <div class="report-confidence" aria-label="缀合置信度"><div><strong data-report-confidence>99.9902</strong><span data-report-confidence-unit>%</span></div><small>匹配置信度</small></div>
           <div class="report-ledger">
-            <div><span>水平偏移</span><strong>+447 px</strong><small>保存接口指标</small></div>
-            <div><span>垂直偏移</span><strong>−12 px</strong><small>保存接口指标</small></div>
+            <div><span>水平偏移</span><strong data-report-offset-x>+447 px</strong><small data-report-offset-note>保存接口指标</small></div>
+            <div><span>垂直偏移</span><strong data-report-offset-y>−12 px</strong><small data-report-offset-note>保存接口指标</small></div>
             <div><span>观察边界</span><strong>未进入修复</strong><small>缀合判定与复原分离</small></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="demo-board result-board" aria-labelledby="rejoin-result-title">
+      <div class="demo-board__head">
+        <div>
+          <p class="eyebrow">保存结果</p>
+          <h2 id="rejoin-result-title">同源残片与缀合评测图</h2>
+        </div>
+        <p>这些图来自项目保存的评测与 ScienceDB 真实缀合组展示，用来对照断边、残片和总图，不是现场重新计算。</p>
+      </div>
+      <div class="result-gallery">
+        <figure><img src="assets/demo/rejoin_real_homologous.webp" alt="ScienceDB 真实缀合组同源残片展示"><figcaption>真实缀合组：残片 A、残片 B 与同源总图对照</figcaption></figure>
+        <figure><img src="assets/demo/rejoin_effect_test.webp" alt="缀合测试集效果指标"><figcaption>缀合测试集指标：正负样本准确率、断边对齐与参考相似度</figcaption></figure>
       </div>
     </section>
   </main>
@@ -118,6 +153,7 @@
       preview.dataset.objectUrl = URL.createObjectURL(file); preview.src = preview.dataset.objectUrl;
       preview.alt = `${zone.dataset.fragment === 'a' ? '残卷 A' : '残卷 B'} · ${file.name}`;
       files.set(zone.dataset.fragment, file);
+      if (!window.DunhuangDemoLoading) window.DunhuangActiveDemoCase = null;
       zone.classList.add('has-file'); if (hint) hint.textContent = '更换图片'; setStart();
     };
     zones.forEach((zone) => {
@@ -241,8 +277,34 @@
       }
       finally { start.dataset.running = 'false'; start.disabled = false; start.classList.remove('is-started'); start.textContent = '开始缀合分析'; start.setAttribute('aria-label', '开始缀合分析'); }
     });
+    window.DunhuangRejoin = {
+      loadPair(fileA, fileB) {
+        const zoneA = zones.find((zone) => zone.dataset.fragment === 'a');
+        const zoneB = zones.find((zone) => zone.dataset.fragment === 'b');
+        if (zoneA && fileA) setFile(zoneA, fileA);
+        if (zoneB && fileB) setFile(zoneB, fileB);
+      },
+      start() {
+        if (!start || start.disabled || start.dataset.running === 'true') return Promise.resolve();
+        start.click();
+        return new Promise((resolve) => {
+          let poll = 0;
+          const done = () => {
+            window.removeEventListener('rejoin-analysis-complete', done);
+            window.clearInterval(poll);
+            resolve();
+          };
+          window.addEventListener('rejoin-analysis-complete', done);
+          window.setTimeout(done, 12000);
+          poll = window.setInterval(() => {
+            if (start.dataset.running !== 'true') done();
+          }, 200);
+        });
+      }
+    };
   })();
   </script>
-  <script src="static/tool-experience.js"></script>
+  <script src="static/tool-experience.js?v=20261222c"></script>
+  <script src="static/demo-cases.js?v=20261222d"></script>
 </body>
 </html>

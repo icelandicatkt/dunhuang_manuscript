@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>文献复原 · 预览</title>
+  <title>文献复原 · ScrollWeave</title>
   <link rel="stylesheet" href="static/preview.css">
   <link rel="stylesheet" href="static/tool-journey.css">
-  <link rel="stylesheet" href="static/experience.css">
+  <link rel="stylesheet" href="static/experience.css?v=20261222e">
+  <link rel="stylesheet" href="static/demo-cases.css?v=20261222c">
 </head>
-<body>
+<body data-demo-page="restoration">
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="scrollweave home"><span class="brand-mark" aria-hidden="true"><img src="assets/brand/scrollweave-mark.webp" alt=""></span><span class="brand-title">scrollweave</span></a>
-    <nav class="nav"><a href="index.html">首页</a><a href="history/index.html">藏经洞历史</a><a href="rejoin.html">缀合</a><a href="restoration.html" aria-current="page">复原</a><a href="about.html">关于我们</a><a class="locale" href="#">中文</a></nav>
+    <nav class="nav"><a href="index.html">首页</a><a href="history/index.html">藏经洞历史</a><a href="rejoin.html">缀合</a><a href="restoration.html" aria-current="page">复原</a><a href="about.html">关于我们</a><a href="gallery.html">残卷图库</a></nav>
   </header>
   <main class="journey-page journey-page--restoration">
     <section class="journey-cover journey-cover--restoration" aria-labelledby="cover-title">
@@ -25,7 +26,10 @@
         <h1 id="cover-title">文献复原</h1>
         <p class="journey-cover__lead">优先从佛经文献中寻找对应原文；未找到可靠匹配时，再结合上下文进行 AI 辅助推断。</p>
         <p class="journey-cover__detail">复原内容始终保留候选与依据，不将辅助推断作为确定原文。</p>
-        <a class="journey-cta" href="#workspace" data-scroll-workspace>进入复原工作台 <span aria-hidden="true">→</span></a>
+        <div class="cover-actions">
+          <a class="journey-cta" href="restoration.html?demo=g2075-replay">打开演示案例 <span aria-hidden="true">→</span></a>
+          <a class="journey-cta journey-cta--ghost" href="#workspace" data-scroll-workspace>进入复原工作台</a>
+        </div>
       </div>
     </section>
 
@@ -38,6 +42,28 @@
       </div>
     </section>
 
+    <section id="demo" class="demo-board" aria-labelledby="demo-title">
+      <div class="demo-board__head">
+        <div>
+          <p class="eyebrow">评委与参观演示</p>
+          <h2 id="demo-title">直接打开复原演示案例。</h2>
+        </div>
+        <p>按钮会放入保存残卷，并打开文献证据、人工裁决、修复方案和结果复核。下面同时列出本地 DiffHDR 修复对照图。</p>
+      </div>
+      <div class="demo-grid" data-demo-grid></div>
+      <div class="workbench-actions">
+        <button type="button" class="workbench-demo-button" data-demo-run>打开演示案例</button>
+        <button type="button" class="workbench-run-button" data-demo-results>直接查看结果复核</button>
+      </div>
+      <p class="demo-status" data-demo-status>请打开演示案例，或在下方工作台自行上传残卷。</p>
+      <div class="result-gallery" aria-label="DiffHDR 修复对照">
+        <figure><img src="assets/demo/restore_compare_0.webp" alt="样本 0 修复前后对比"><figcaption>DiffHDR 样本 0：修复前、修复后、掩膜与真值对照</figcaption></figure>
+        <figure><img src="assets/demo/restore_compare_1.webp" alt="样本 1 修复前后对比"><figcaption>DiffHDR 样本 1：修复前、修复后、掩膜与真值对照</figcaption></figure>
+        <figure><img src="assets/demo/restore_compare_2.webp" alt="样本 2 修复前后对比"><figcaption>DiffHDR 样本 2：修复前、修复后、掩膜与真值对照</figcaption></figure>
+        <figure><img src="assets/demo/restore_compare_3.webp" alt="样本 3 修复前后对比"><figcaption>DiffHDR 样本 3：修复前、修复后、掩膜与真值对照</figcaption></figure>
+      </div>
+    </section>
+
     <section id="workspace" class="journey-workspace" aria-labelledby="workspace-title">
       <div class="journey-workspace__head"><div><p class="eyebrow">复原工作台</p><h2 id="workspace-title">上传残卷，逐步审阅依据。</h2></div><p>保留原有上传、文献匹配、辅助推断、进度与结果来源流程；所有分析在工作台中逐步呈现。</p></div>
       <div class="journey-workspace__frame">
@@ -45,6 +71,10 @@
           <img class="restoration-workbench-bg" src="assets/generated/restoration-workbench-combined.webp" alt="连续的空白残卷复原工作台">
           <label class="restoration-dropzone" aria-label="上传残卷"><input type="file" accept="image/*"><img class="restoration-preview" alt="上传残卷预览"><span class="restoration-copy"><svg class="upload-image-icon" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 31V10"></path><path d="m15 19 9-9 9 9"></path><path d="M10 30v5a6 6 0 0 0 6 6h16a6 6 0 0 0 6-6v-5"></path></svg><strong>上传残卷</strong><span>上传需要进行可读化复原的残卷图像</span><small data-restoration-hint>点击或拖拽图片到此处</small></span><button type="button" class="upload-cancel" data-upload-cancel aria-label="取消上传残卷">取消上传</button></label>
         </section>
+      </div>
+      <div class="workbench-actions">
+        <button type="button" class="workbench-demo-button" data-demo-run>打开演示案例</button>
+        <button type="button" class="workbench-run-button" data-workbench-run>开始复原分析</button>
       </div>
     </section>
 
@@ -175,6 +205,7 @@
       if (preview.dataset.objectUrl) { URL.revokeObjectURL(preview.dataset.objectUrl); delete preview.dataset.objectUrl; }
       input.value = ''; zone._uploadedFile = null; preview.removeAttribute('src'); preview.alt = '上传残卷预览'; zone.classList.remove('has-file', 'is-dragover'); if (hint) hint.textContent = '点击或拖拽图片到此处'; zone.dispatchEvent(new Event('restoration-file-ready'));
     });
+    window.DunhuangRestoreLoad = setFile;
   })();
   </script>
   <script>
@@ -225,9 +256,11 @@
     };
     const loadStitchedResult = async () => {
       const stitched = stitchedContext();
-      if (!stitched?.resultUrl || !stitched?.jobId || !stitched?.stitchedSha256 || zone._uploadedFile) return;
+      const demoRequested = new URLSearchParams(window.location.search).get('demo');
+      if (demoRequested || !stitched?.resultUrl || !stitched?.jobId || !stitched?.stitchedSha256 || zone._uploadedFile) return;
       const response = await fetch(stitched.resultUrl);
       if (!response.ok) throw new Error(await response.text());
+      if (zone._uploadedFile) return;
       const blob = await response.blob();
       const file = new File([blob], `stitched-${stitched.jobId}.png`, { type: 'image/png' });
       const input = zone.querySelector('input[type=file]');
@@ -273,6 +306,8 @@
           setStatus(Status.FAILED); await showNotice('未获得可检索上下文','演示样例已返回，但没有可供文献检索的上下文。');
         }
         window.sessionStorage.setItem('dunhuangRestorationCase', JSON.stringify({ caseId: caseData.case_id, inputSha256: caseData.input_sha256, sourceRejoinJobId: stitched?.jobId || '' }));
+        const flow = document.querySelector('#evidence-workflow');
+        if (flow) { flow.hidden = false; flow.classList.add('is-visible'); }
         setStatus(Status.DONE); window.dispatchEvent(new CustomEvent('restoration-analysis-complete', { detail: { caseId: caseData.case_id } }));
       } catch (error) {
         const message = String(error.message || '');
@@ -292,9 +327,27 @@
       finally { start.dataset.running = 'false'; start.disabled = false; start.classList.remove('is-started'); start.textContent = '开始复原分析'; start.setAttribute('aria-label', '开始复原分析'); }
     };
     zone.addEventListener('restoration-file-ready', sync); start.addEventListener('click', begin); sync();
+    window.DunhuangRestore = {
+      loadFile(file) { window.DunhuangRestoreLoad?.(file); },
+      start() {
+        if (!zone.classList.contains('has-file') || start.dataset.running === 'true') return Promise.resolve();
+        begin();
+        return new Promise((resolve) => {
+          const done = () => {
+            window.removeEventListener('restoration-analysis-complete', done);
+            window.removeEventListener('restoration-demo-open', done);
+            resolve();
+          };
+          window.addEventListener('restoration-analysis-complete', done);
+          window.addEventListener('restoration-demo-open', done);
+          window.setTimeout(done, 16000);
+        });
+      }
+    };
     loadStitchedResult().catch((error) => { if (hint) hint.textContent = `未能载入本次缀合结果：${error.message}`; });
   })();
   </script>
-  <script src="static/tool-experience.js"></script>
+  <script src="static/tool-experience.js?v=20261222c"></script>
+  <script src="static/demo-cases.js?v=20261222d"></script>
 </body>
 </html>

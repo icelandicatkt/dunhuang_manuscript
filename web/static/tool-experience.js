@@ -86,7 +86,12 @@
         panel.toggleAttribute('hidden', !active);
       });
       if (nowLabel) nowLabel.textContent = `第 ${index + 1} 步，共 4 步 · ${stepNames[step]}`;
-      if (shouldScroll) restorationFlow.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      if (shouldScroll) {
+        const target = step === 'viewer'
+          ? (restorationFlow.querySelector('[data-restoration-panel="viewer"]') || restorationFlow)
+          : restorationFlow;
+        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      }
     };
     unlockThrough(-1);
 
@@ -212,9 +217,19 @@
       if (opacityOutput) opacityOutput.textContent = `${opacity.value}%`;
     });
 
-    const openEvidence = () => { unlockThrough(0); activateStep('evidence', true); };
-    window.addEventListener('restoration-analysis-complete', openEvidence);
-    window.addEventListener('restoration-demo-open', openEvidence);
+    const revealFlow = () => {
+      const flowSection = document.querySelector('#evidence-workflow');
+      if (!flowSection) return;
+      flowSection.hidden = false;
+      flowSection.classList.add('is-visible');
+    };
+    const openEvidence = () => { revealFlow(); unlockThrough(0); activateStep('evidence', true); };
+    const openDemoAll = () => { revealFlow(); unlockThrough(3); activateStep('evidence', true); };
+    const openDemoViewer = () => { revealFlow(); unlockThrough(3); activateStep('viewer', true); };
+    window.addEventListener('restoration-analysis-complete', openDemoAll);
+    window.addEventListener('restoration-demo-open', openDemoAll);
+    window.addEventListener('restoration-demo-open-all', openDemoAll);
+    window.addEventListener('restoration-demo-open-viewer', openDemoViewer);
   }
 
   const caseArchive = document.querySelector('[data-case-archive]');

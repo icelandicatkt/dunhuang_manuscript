@@ -2,8 +2,9 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>敦煌残卷数字保护工作台 · 首页预览</title>
+  <title>敦煌残卷数字保护工作台 · ScrollWeave</title>
   <link rel="stylesheet" href="static/preview.css">
+  <link rel="stylesheet" href="static/demo-cases.css?v=20261222c">
   <style>
     .home-hero{width:100%;margin:0}.home-hero::after{content:"";position:absolute;z-index:3;right:0;bottom:0;left:0;height:94px;background:linear-gradient(180deg,rgba(247,242,232,0),#f7f2e8);pointer-events:none}.home-soft-transition{position:relative;height:44px;overflow:hidden;background:linear-gradient(180deg,#f7f2e8,#f5eddf)}.home-soft-transition::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,252,244,.85),rgba(255,252,244,0) 69%)}.yiku-history{position:relative;width:100%;min-height:660px;margin:0;padding:0;overflow:hidden;border:0;background:#e8dcc2}.yiku-history__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}.yiku-history::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,#f5eddf 0%,rgba(245,237,223,.58) 9%,rgba(245,237,223,0) 22%),linear-gradient(90deg,rgba(243,234,214,.98) 0%,rgba(243,234,214,.94) 25%,rgba(243,234,214,.76) 39%,rgba(243,234,214,.38) 52%,rgba(243,234,214,.08) 65%,rgba(243,234,214,0) 74%);pointer-events:none}.yiku-history__content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;min-height:660px;width:min(47%,590px);padding:76px clamp(44px,7vw,104px);color:var(--ink)}.yiku-history__content h2{position:relative;margin:10px 0 26px;padding-bottom:16px;font-size:clamp(42px,4.4vw,70px);line-height:1.12}.yiku-history__content h2::after{content:"";position:absolute;left:0;bottom:0;width:78px;height:3px;background:var(--red)}.yiku-history__content h3{margin:0 0 12px;font-size:18px;font-weight:400;line-height:2;letter-spacing:.02em}.yiku-history__content p{margin:0 0 16px;color:#5e4b3b;font-size:16px;line-height:1.9}.yiku-history__content .history-caption{margin-bottom:24px}.yiku-history__content .detail-link{font-size:18px}@media(max-width:900px){.home-hero::after{height:70px}.home-soft-transition{height:34px}.yiku-history{min-height:720px}.yiku-history__image{object-position:62% center}.yiku-history::after{background:linear-gradient(180deg,#f5eddf 0%,rgba(245,237,223,.55) 10%,rgba(245,237,223,0) 21%),linear-gradient(90deg,rgba(243,234,214,.98) 0%,rgba(243,234,214,.93) 48%,rgba(243,234,214,.66) 70%,rgba(243,234,214,.18) 100%)}.yiku-history__content{min-height:720px;width:min(76%,620px);padding:70px 8vw}}@media(max-width:560px){.yiku-history{min-height:700px}.yiku-history__content{min-height:700px;width:100%;padding:62px 30px}.yiku-history__content h2{font-size:clamp(40px,12vw,56px)}.yiku-history__content p{font-size:15px}.yiku-history__content .history-caption{margin-bottom:20px}}
     .yiku-history::before{content:"";position:absolute;z-index:1;right:0;bottom:0;left:0;height:24%;background:linear-gradient(0deg,var(--paper) 0%,rgba(243,234,214,.82) 33%,rgba(243,234,214,0) 100%);pointer-events:none}.yiku-history + .home-section{border-top:0}
@@ -39,7 +40,7 @@
 <body>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="scrollweave home"><span class="brand-mark" aria-hidden="true"><img src="assets/brand/scrollweave-mark.webp" alt=""></span><span><span class="brand-title">scrollweave</span></span></a>
-    <nav class="nav"><a href="index.html" aria-current="page">首页</a><a href="history/index.html">藏经洞历史</a><a href="rejoin.html">缀合</a><a href="restoration.html">复原</a><a href="about.html">关于我们</a><a class="locale" href="#">中文</a></nav>
+    <nav class="nav"><a href="index.html" aria-current="page">首页</a><a href="history/index.html">藏经洞历史</a><a href="rejoin.html">缀合</a><a href="restoration.html">复原</a><a href="about.html">关于我们</a><a href="gallery.html">残卷图库</a></nav>
   </header>
   <main>
     <section class="page home-hero" id="top">
@@ -48,13 +49,22 @@
         <div class="rule"></div>
         <h1>让离散的纸页<br><em>在证据中重逢</em></h1>
         <p class="lead">在透光、测量与经文证据之间重新观察残卷。系统提出候选，完整保留出处；最终裁决始终交还给研究者。</p>
-        <a class="hero-work-link" href="#digital-methods">了解如何工作 <span aria-hidden="true">↓</span></a>
+        <a class="hero-work-link" href="#demo-entry">打开演示案例 <span aria-hidden="true">↓</span></a>
         <p class="note">研究工具，不替代文献学判断</p>
       </div>
       <div class="hero-art" data-hero-art><img class="is-active" src="assets/background pics/D97F95BD-8267-4F40-ADB6-02410FEE299E.webp" alt="敦煌莫高窟水彩示意图"><img aria-hidden="true" alt=""></div>
       <div class="hero-dots"><button class="active" data-slide="0" aria-label="第一张图"></button><button data-slide="1" aria-label="第二张图"></button><button data-slide="2" aria-label="第三张图"></button></div>
     </section>
     <div class="home-soft-transition" aria-hidden="true"></div>
+    <section class="home-demo" id="demo-entry" aria-labelledby="home-demo-title">
+      <div class="eyebrow">评委演示入口</div>
+      <h2 id="home-demo-title" style="margin:8px 0 18px;font-size:clamp(28px,3vw,42px);font-weight:400;">不用上传，直接看缀合和复原结果。</h2>
+      <div class="home-demo__row">
+        <a href="rejoin.html?demo=official-rejoin"><small>DEMO · REJOIN</small><strong>缀合演示案例</strong><span>放入保存残片，查看并排观察、断边校准和全景结果。</span></a>
+        <a href="restoration.html?demo=g2075-replay"><small>DEMO · RESTORE</small><strong>复原演示案例</strong><span>打开文献证据、人工裁决、修复方案和结果复核。</span></a>
+        <a href="gallery.html"><small>SCIENCEDB</small><strong>366 张残卷图库</strong><span>查看真实缀合组与人工数据组的原始图像。</span></a>
+      </div>
+    </section>
     <section class="page home-section yiku-history" aria-labelledby="yiku-history-title">
       <img class="yiku-history__image" src="assets/history-generated/藏经洞历史封面.webp" alt="藏经洞历史封面">
       <div class="yiku-history__content"><div class="eyebrow">敦煌历史</div><h2 id="yiku-history-title">一窟千年</h2><h3>从被发现到被带走，从流散到重逢。</h3><p>每一个节点都回到原始文献中的叙述，并进入独立详情页。生成的水彩只负责营造阅读氛围，事实边界仍由出处约束。</p><p class="history-caption">从文物封藏、藏经洞重现，到文物流散、专业保护与数字重联。历史被安排为可继续向下阅读的长章节。</p><a class="detail-link" href="history/index.html">进入藏经洞历史 →</a></div>
@@ -63,7 +73,7 @@
       <div class="methods-stage" data-reveal>
         <div class="methods-head"><div><div class="eyebrow" data-reveal style="--reveal-delay:40ms">数字工作方法</div><h2 id="methods-title" data-reveal style="--reveal-delay:120ms">我们如何重新连接残卷</h2></div><p data-reveal style="--reveal-delay:210ms">从判断残卷之间是否相连，到为缺失文字寻找可靠的文献线索；每一步都保留可回看的依据。</p></div>
         <div class="methods-line" data-line-draw aria-hidden="true"></div>
-        <div class="method-grid"><a class="method-entry method-rejoin" href="rejoin.html" data-reveal style="--reveal-delay:260ms"><span class="method-art" aria-hidden="true"><img src="assets/cases/sciencedb_real_rejoin_group.webp" alt=""></span><span class="method-content"><span class="method-number">01</span><h3>智能缀合</h3><p>从边缘形态到文献内容，判断残卷之间是否存在可验证的连接。</p><span class="method-link">进入缀合 <b aria-hidden="true">→</b></span></span></a><a class="method-entry method-restore" href="restoration.html" data-reveal style="--reveal-delay:360ms"><span class="method-art" aria-hidden="true"><img src="assets/replay/result.webp" alt=""></span><span class="method-content"><span class="method-number">02</span><h3>文献复原</h3><p>优先寻找佛经原文；证据不足就保持弃权，不自动补字。</p><span class="method-link">进入复原 <b aria-hidden="true">→</b></span></span></a></div>
+        <div class="method-grid"><a class="method-entry method-rejoin" href="rejoin.html?demo=official-rejoin" data-reveal style="--reveal-delay:260ms"><span class="method-art" aria-hidden="true"><img src="assets/cases/sciencedb_real_rejoin_group.webp" alt=""></span><span class="method-content"><span class="method-number">01</span><h3>智能缀合</h3><p>从边缘形态到文献内容，判断残卷之间是否存在可验证的连接。</p><span class="method-link">进入缀合 <b aria-hidden="true">→</b></span></span></a><a class="method-entry method-restore" href="restoration.html?demo=g2075-replay" data-reveal style="--reveal-delay:360ms"><span class="method-art" aria-hidden="true"><img src="assets/replay/result.webp" alt=""></span><span class="method-content"><span class="method-number">02</span><h3>文献复原</h3><p>优先寻找佛经原文；证据不足就保持弃权，不自动补字。</p><span class="method-link">进入复原 <b aria-hidden="true">→</b></span></span></a></div>
       </div>
     </section>
     <section class="page home-section home-project" aria-labelledby="project-title">

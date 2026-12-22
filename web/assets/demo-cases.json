@@ -1,0 +1,128 @@
+{
+  "rejoin": [
+    {
+      "id": "official-rejoin",
+      "title": "官方缀合回放",
+      "kind": "保存样例",
+      "summary": "项目保存的同源残卷 A、残卷 B 与缀合全景。判定、置信度和角度来自这份保存记录。",
+      "fragmentA": "assets/rejoin/fragment_a.webp",
+      "fragmentB": "assets/rejoin/fragment_b.webp",
+      "panorama": "assets/rejoin/panorama_reference.webp",
+      "fragmentAName": "fragment_a.webp",
+      "fragmentBName": "fragment_b.webp",
+      "verdict": "同源匹配",
+      "confidence": "99.9902%",
+      "rotation": "0.117°",
+      "size": "1062 × 1134",
+      "reportTitle": "两片残卷具备高可信同源关系",
+      "reportBody": "边缘形态和旋转校准形成稳定对应；文本内容只能作为辅助证据，不代替物理断边判断。",
+      "offsetX": "+447 px",
+      "offsetY": "−12 px",
+      "offsetNote": "保存接口指标",
+      "hint": "先比较形制、栏线与断边，再判断内容关联。全景是项目保存样例。",
+      "note": "这是项目保存的缀合演示记录，不是现场重新计算。"
+    },
+    {
+      "id": "fomingjing-2",
+      "title": "佛名经（图2）",
+      "kind": "真实缀合组",
+      "summary": "ScienceDB 真实缀合组。北敦 1687 号局部与北敦 1711 号局部，对照数据集保存的缀合总图。",
+      "fragmentA": "assets/sciencedb/真实缀合组/佛名经（图2）/BD1687（局部）.webp",
+      "fragmentB": "assets/sciencedb/真实缀合组/佛名经（图2）/BD1711（局部）.webp",
+      "panorama": "assets/sciencedb/真实缀合组/佛名经（图2）/总图.webp",
+      "fragmentAName": "BD1687（局部）.webp",
+      "fragmentBName": "BD1711（局部）.webp",
+      "verdict": "同源（数据集标注）",
+      "confidence": "图库保存样例",
+      "rotation": "—",
+      "size": "保存总图",
+      "reportTitle": "真实缀合组保存图，可供对照断边与总图",
+      "reportBody": "这组图来自 ScienceDB 真实缀合组。页面展示残片与数据集总图，不把图库对照写成新的模型分数。",
+      "offsetX": "—",
+      "offsetY": "—",
+      "offsetNote": "图库样例未提供接口偏移",
+      "hint": "对照北敦 1687 与北敦 1711 局部残片，以及数据集保存总图。",
+      "note": "ScienceDB 真实缀合组保存图。DOI 10.57760/sciencedb.j00001.01083。"
+    },
+    {
+      "id": "qijieli-8",
+      "title": "七阶礼（图8）",
+      "kind": "真实缀合组",
+      "summary": "ScienceDB 真实缀合组。S.10480 与 S.1931，对照该组保存总图。",
+      "fragmentA": "assets/sciencedb/真实缀合组/七阶礼（图8）/S.10480.webp",
+      "fragmentB": "assets/sciencedb/真实缀合组/七阶礼（图8）/S.1931.webp",
+      "panorama": "assets/sciencedb/真实缀合组/七阶礼（图8）/总图.webp",
+      "fragmentAName": "S.10480.webp",
+      "fragmentBName": "S.1931.webp",
+      "verdict": "同源（数据集标注）",
+      "confidence": "图库保存样例",
+      "rotation": "—",
+      "size": "保存总图",
+      "reportTitle": "真实残片与数据集总图一并展示",
+      "reportBody": "S.10480、S.1931 与总图均来自 ScienceDB 七阶礼（图8）。总图带有数据集原有标注，页面按原图展示。",
+      "offsetX": "—",
+      "offsetY": "—",
+      "offsetNote": "图库样例未提供接口偏移",
+      "hint": "对照 S.10480、S.1931 与该组保存总图。总图保留数据集原有标注。",
+      "note": "ScienceDB 真实缀合组保存图。DOI 10.57760/sciencedb.j00001.01083。"
+    },
+    {
+      "id": "dy001",
+      "title": "人工残片 Dy001",
+      "kind": "人工数据组",
+      "summary": "ScienceDB 人工数据组。完整页 Dy001 被拆成两块残片，用于对照缀合前后。",
+      "fragmentA": "assets/sciencedb/人工数据组/Dy001/Dy001v1_1.webp",
+      "fragmentB": "assets/sciencedb/人工数据组/Dy001/Dy001v1_2.webp",
+      "panorama": "assets/sciencedb/人工数据组/Dy001/Dy001.webp",
+      "fragmentAName": "Dy001v1_1.webp",
+      "fragmentBName": "Dy001v1_2.webp",
+      "verdict": "同源（人工拆分）",
+      "confidence": "图库保存样例",
+      "rotation": "—",
+      "size": "完整页对照",
+      "reportTitle": "人工拆分残片可回到同一完整页",
+      "reportBody": "Dy001v1_1 与 Dy001v1_2 来自同一完整页 Dy001。这里展示的是数据集保存图，不是现场重新拼接。",
+      "offsetX": "—",
+      "offsetY": "—",
+      "offsetNote": "图库样例未提供接口偏移",
+      "hint": "对照同一完整页拆出的两块残片与保存完整页。",
+      "note": "ScienceDB 人工数据组保存图。DOI 10.57760/sciencedb.j00001.01083。"
+    }
+  ],
+  "restoration": [
+    {
+      "id": "g2075-replay",
+      "title": "文献复原回放",
+      "kind": "保存样例",
+      "summary": "保存的 G2075 文献候选、人工裁决记录和限定区域修复结果。可按四步走完，也可直接查看结果复核。",
+      "image": "assets/replay/input.webp",
+      "imageName": "replay-input.webp",
+      "result": "assets/replay/result.webp",
+      "comparison": "assets/replay/comparison.webp",
+      "mask": "assets/replay/approved_mask.webp",
+      "note": "线上演示返回保存的文献与修复记录，不是对这张图重新 OCR 或重新修复。"
+    }
+  ],
+  "diffhdr": [
+    {
+      "id": "restore-0",
+      "title": "样本 0 修复对照",
+      "image": "assets/demo/restore_compare_0.webp"
+    },
+    {
+      "id": "restore-1",
+      "title": "样本 1 修复对照",
+      "image": "assets/demo/restore_compare_1.webp"
+    },
+    {
+      "id": "restore-2",
+      "title": "样本 2 修复对照",
+      "image": "assets/demo/restore_compare_2.webp"
+    },
+    {
+      "id": "restore-3",
+      "title": "样本 3 修复对照",
+      "image": "assets/demo/restore_compare_3.webp"
+    }
+  ]
+}

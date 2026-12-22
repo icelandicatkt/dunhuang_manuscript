@@ -39,6 +39,13 @@ image.
 page API with saved replay images and the saved G2075 evidence sample. The
 demo does not load stitching or DiffHDR weights.
 
+The rejoin and restoration pages include **演示案例** buttons so visitors can
+open saved results without uploading files. Homepage links
+`rejoin.html?demo=official-rejoin` and `restoration.html?demo=g2075-replay`
+start those cases directly. The gallery page also links the ScienceDB
+rejoin demos and the restoration replay. The history ending cards open the
+same saved demos.
+
 ```bash
 PORT=8080 python main.py
 ```
