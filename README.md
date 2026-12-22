@@ -43,8 +43,19 @@ demo does not load stitching or DiffHDR weights.
 PORT=8080 python main.py
 ```
 
-Railway should start the same command and read the port from `PORT`. A push to
-the branch connected in Railway redeploys the site.
+Railway should start the same command and read the port from `PORT`. The live
+service is connected to `icelandicatkt/dunhuang_manuscript` on branch `main`.
+A push to that branch redeploys the site.
+
+Page images are served as WebP so navigation does not download the original
+multi-megabyte PNG and JPEG files. Gallery cards use smaller thumbnail WebP
+files, and the three demo API replay images remain PNG because `main.py`
+reads those exact files. To regenerate the WebP files after replacing an
+original image, run:
+
+```bash
+python web/scripts/compress_web_images.py
+```
 
 ## Reproducibility and disclosure
 

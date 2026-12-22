@@ -1,12 +1,12 @@
 (() => {
   const events = [
-    { file:'event-11th-century.html', key:'event-seal', scene:['洞窟与小室','封藏的材料','仍待辨析的原因'], image:'../assets/history-generated/01-文物封藏.png' },
-    { file:'event-1900.html', key:'event-1900', scene:['发现被封住的门','报告与保管','发现之后'], image:'../assets/history-generated/02-王圆箓发现藏经洞.png' },
-    { file:'event-1907.html', key:'event-1907', scene:['抵达敦煌','材料的去向','分散后的研究'], image:'../assets/history-generated/03-斯坦因来访.png' },
-    { file:'event-1908.html', key:'event-pelliot', scene:['在烛光下翻阅','选择与收藏','知识史的后果'], image:'../assets/history-generated/04-伯希和入窟.png' },
-    { file:'event-1912-1924.html', key:'event-dispersal', scene:['不止一个事件','考察与收藏网络','记录留下的边界'], image:'../assets/history-generated/05-多国考察.png' },
-    { file:'event-1944.html', key:'event-protection', scene:['机构化的起点','记录成为保护','延续的基础'], image:'../assets/history-generated/06-常书鸿保护.png' },
-    { file:'event-contemporary.html', key:'event-contemporary', scene:['1984 · 研究体系建立','1994 · International Dunhuang Programme','数字时代 · 重新建立关系'], image:'../assets/history-generated/07-数字重联.png' }
+    { file:'event-11th-century.html', key:'event-seal', scene:['洞窟与小室','封藏的材料','仍待辨析的原因'], image:'../assets/history-generated/01-文物封藏.webp' },
+    { file:'event-1900.html', key:'event-1900', scene:['发现被封住的门','报告与保管','发现之后'], image:'../assets/history-generated/02-王圆箓发现藏经洞.webp' },
+    { file:'event-1907.html', key:'event-1907', scene:['抵达敦煌','材料的去向','分散后的研究'], image:'../assets/history-generated/03-斯坦因来访.webp' },
+    { file:'event-1908.html', key:'event-pelliot', scene:['在烛光下翻阅','选择与收藏','知识史的后果'], image:'../assets/history-generated/04-伯希和入窟.webp' },
+    { file:'event-1912-1924.html', key:'event-dispersal', scene:['不止一个事件','考察与收藏网络','记录留下的边界'], image:'../assets/history-generated/05-多国考察.webp' },
+    { file:'event-1944.html', key:'event-protection', scene:['机构化的起点','记录成为保护','延续的基础'], image:'../assets/history-generated/06-常书鸿保护.webp' },
+    { file:'event-contemporary.html', key:'event-contemporary', scene:['1984 · 研究体系建立','1994 · International Dunhuang Programme','数字时代 · 重新建立关系'], image:'../assets/history-generated/07-数字重联.webp' }
   ];
   const file = window.location.pathname.split('/').pop();
   const currentIndex = events.findIndex(event => event.file === file);

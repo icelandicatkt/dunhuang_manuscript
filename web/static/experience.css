@@ -38,7 +38,7 @@ html.experience-motion .experience-reveal.is-visible { opacity: 1; transform: no
 .rejoin-result {
   background:
     linear-gradient(115deg, rgba(249, 239, 217, .97), rgba(224, 199, 157, .78)),
-    url("../assets/generated/v3/collation-slips.png") center / cover;
+    url("../assets/generated/v3/collation-slips.webp") center / cover;
 }
 
 .rejoin-result::before {
@@ -216,7 +216,7 @@ html.experience-motion .experience-reveal.is-visible { opacity: 1; transform: no
 
 /* Restoration evidence workflow */
 .restoration-flow { background: linear-gradient(180deg, #f4e8cf, #ead6b4 48%, #f5ead5); }
-.restoration-flow::before { content: ""; position: absolute; inset: 0; opacity: .19; background: url("../assets/generated/v3/review-workspace-environment.png") center / cover fixed; }
+.restoration-flow::before { content: ""; position: absolute; inset: 0; opacity: .19; background: url("../assets/generated/v3/review-workspace-environment.webp") center / cover fixed; }
 .workflow-shell { position: relative; z-index: 2; border: 1px solid rgba(90, 60, 31, .43); background: rgba(255, 248, 231, .86); box-shadow: var(--experience-shadow); }
 .workflow-banner { display: flex; gap: 10px; align-items: center; min-height: 42px; padding: 0 18px; color: #ead2a6; background: #38291f; font: 10px/1.4 Arial, sans-serif; letter-spacing: .08em; }
 .workflow-banner i { width: 7px; height: 7px; border-radius: 50%; background: var(--experience-gold); box-shadow: 0 0 0 5px rgba(195, 146, 74, .12); }
@@ -319,7 +319,7 @@ html.experience-motion .experience-reveal.is-visible { opacity: 1; transform: no
 .panel-actions--dark > span { color: #d2b896; }
 .paper-button--gold { border-color: #d6a858; color: #321c15; background: #d6a858; }
 
-.workflow-panel--viewer { color: #efddba; background: #19130f url("../assets/generated/v3/result-viewer-environment.png") center / cover; }
+.workflow-panel--viewer { color: #efddba; background: #19130f url("../assets/generated/v3/result-viewer-environment.webp") center / cover; }
 .result-viewer-preview { display: grid; grid-template-columns: minmax(0, 1fr) 290px; border: 1px solid rgba(226, 187, 112, .3); background: rgba(17, 13, 10, .91); box-shadow: 0 30px 80px rgba(5, 4, 3, .65); }
 .viewer-toolbar-preview, .viewer-layer-tabs { border-bottom-color: rgba(229, 196, 130, .16); background: #2a2119; }
 .viewer-toolbar-preview button, .viewer-layer-tabs button { color: #e7d4af; border-color: rgba(229, 196, 130, .25); background: #34291f; }
@@ -353,7 +353,7 @@ html.experience-motion .experience-reveal.is-visible { opacity: 1; transform: no
 .audit-drawer-preview p { margin: 24px 0 0; color: #baa78a; font-size: 11px; line-height: 1.7; }
 
 /* About: case archive and principles */
-.case-archive-preview { position: relative; margin: 0 calc(50% - 50vw); padding: clamp(82px, 10vw, 140px) max(5vw, calc((100vw - 1420px) / 2)); overflow: hidden; color: #f3dfba; background: #241a12 url("../assets/generated/v3/case-archive-environment.png") center / cover; }
+.case-archive-preview { position: relative; margin: 0 calc(50% - 50vw); padding: clamp(82px, 10vw, 140px) max(5vw, calc((100vw - 1420px) / 2)); overflow: hidden; color: #f3dfba; background: #241a12 url("../assets/generated/v3/case-archive-environment.webp") center / cover; }
 .case-archive-preview::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(25, 17, 11, .96), rgba(25, 17, 11, .55) 62%, rgba(25, 17, 11, .84)); }
 .case-archive-preview .experience-heading { position: relative; z-index: 2; }
 .case-archive-preview .experience-heading > p { color: #cdb996; }

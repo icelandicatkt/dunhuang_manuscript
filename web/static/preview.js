@@ -7,9 +7,9 @@
   if (featherLabel) featherLabel.textContent = feather === 'soft' ? '轻' : (feather === 'deep' ? '深' : '中');
 
   const slides = [
-    'assets/background pics/D97F95BD-8267-4F40-ADB6-02410FEE299E.PNG',
-    'assets/background pics/258428F2-9DAF-40F4-94C5-45F647045C46.PNG',
-    'assets/background pics/IMG_1389.JPG'
+    'assets/background pics/D97F95BD-8267-4F40-ADB6-02410FEE299E.webp',
+    'assets/background pics/258428F2-9DAF-40F4-94C5-45F647045C46.webp',
+    'assets/background pics/IMG_1389.webp'
   ];
   const art = document.querySelector('[data-hero-art]');
   const imageLayers = art ? Array.from(art.querySelectorAll('img')) : [];

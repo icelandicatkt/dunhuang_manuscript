@@ -11,6 +11,8 @@ import hashlib
 import json
 import mimetypes
 import os
+
+mimetypes.add_type("image/webp", ".webp")
 import sys
 import threading
 import time

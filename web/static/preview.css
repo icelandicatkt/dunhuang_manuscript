@@ -43,7 +43,7 @@ button { font: inherit; color: inherit; }
 /* scrollweave brand: use the supplied fragment mark without the leading 5. */
 .brand-mark {
   border: 0;
-  background: url('../assets/brand/scrollweave-mark.png') center / 100% 100% no-repeat;
+  background: url('../assets/brand/scrollweave-mark.webp') center / 100% 100% no-repeat;
 }
 .brand-mark img { display: none; }
 .brand-mark::before,
@@ -142,7 +142,7 @@ html[data-feather="deep"] .hero-art::after { background: linear-gradient(90deg, 
 .source-list { display: grid; gap: 0; border-top: 1px solid var(--line); }
 .source-row { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .source-row span:last-child { color: var(--muted); }
-.about-provenance { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(44px, 7vw, 100px); align-items: center; min-height: 650px; padding: 104px clamp(36px, 7vw, 120px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(90deg, rgba(243,234,214,.94) 0%, rgba(243,234,214,.82) 46%, rgba(243,234,214,.62) 100%), url('../assets/generated/v3/data-provenance-environment.png') center / cover; }
+.about-provenance { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(44px, 7vw, 100px); align-items: center; min-height: 650px; padding: 104px clamp(36px, 7vw, 120px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(90deg, rgba(243,234,214,.94) 0%, rgba(243,234,214,.82) 46%, rgba(243,234,214,.62) 100%), url('../assets/generated/v3/data-provenance-environment.webp') center / cover; }
 .provenance-copy h2 { margin: 16px 0 24px; font-size: clamp(48px, 6vw, 88px); line-height: 1.14; letter-spacing: .02em; }
 .provenance-copy > p { max-width: 38em; color: var(--muted); line-height: 1.9; font-size: 17px; }
 .provenance-bullets { margin: 24px 0 0; padding: 0; list-style: none; color: var(--muted); line-height: 2.1; }
