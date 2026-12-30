@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE="${DUNHUANG_BASE:-/path/to/dunhuang-autohdr}"
+BASE="${DUNHUANG_BASE:-/root/autodl-tmp/dunhuang-autohdr}"
 PID_FILE="$BASE/runtime/pids/dunhuang-backend.pid"
 if [[ ! -f "$PID_FILE" ]]; then
   echo "BACKEND_NOT_RUNNING"
