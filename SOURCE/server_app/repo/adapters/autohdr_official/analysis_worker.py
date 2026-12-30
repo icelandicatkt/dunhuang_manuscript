@@ -178,6 +178,7 @@ def run_analysis(
             rank_probability_weighted_fusion,
         )
         from infer_pipeline import detect
+        from .ocr_box_fallback import expand_detector_anchors, generate_component_boxes
 
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         if device.type != "cuda":
@@ -218,6 +219,24 @@ def run_analysis(
             for rows in detection.values()
             for row in rows
         ]
+        ocr_box_source = "official_detector_0.45"
+        fallback_rows: list[list[float]] = []
+        if not ocr_boxes:
+            # Retry the official detector permissively. Low-confidence hits are
+            # treated only as crop anchors and expanded to character-sized boxes.
+            low_detection = detect(options, str(temporary_input), 1, 2048, 0.05, 0.2)
+            fallback_rows = [
+                [float(value) for value in row]
+                for rows in low_detection.values()
+                for row in rows
+            ]
+            ocr_boxes = expand_detector_anchors(fallback_rows, np.asarray(gray_rgb).shape)
+            if ocr_boxes:
+                ocr_box_source = "expanded_official_detector_0.05"
+            else:
+                ocr_boxes = generate_component_boxes(np.asarray(gray_rgb))[:300]
+                if ocr_boxes:
+                    ocr_box_source = "ink_component_proposals"
         gray = cv2.imread(str(temporary_input), 0)
         dictionary = Path("ckpt/dic_31524.txt").read_text(
             encoding="utf-8"
@@ -243,9 +262,22 @@ def run_analysis(
             recognizer.cleanup()
 
         ocr_by_box = {
-            tuple(box): {"chars": chars, "probs": probs}
+            tuple(box): {"chars": chars, "probs": probs, "box_source": ocr_box_source}
             for box, chars, probs in zip(ocr_boxes, ocr_chars, ocr_probs)
         }
+        ocr_layout = [
+            {
+                "bbox": box,
+                "text": str(result["chars"][0]) if result.get("chars") else "",
+                "confidence": float(result["probs"][0]) if result.get("probs") else 0.0,
+                "source": result["box_source"],
+            }
+            for box, result in ocr_by_box.items()
+        ]
+        (analysis_dir / "ocr_layout.json").write_text(
+            __import__("json").dumps(ocr_layout, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
         damage_by_box = {
             tuple(box): {"chars": chars, "probs": probs}
             for box, chars, probs in zip(damage_boxes, damage_chars, damage_probs)
@@ -273,7 +305,7 @@ def run_analysis(
                 visible_count += 1
                 text = str(ocr_by_box[key]["chars"][0])
                 ordered.append(
-                    {"box": box, "kind": "visible", "visible_text": text, "index": index}
+                    {"box": box, "kind": "visible", "visible_text": text, "index": index, "ocr_confidence": float(ocr_by_box[key]["probs"][0]) if ocr_by_box[key].get("probs") else 0.0, "ocr_box_source": ocr_by_box[key]["box_source"]}
                 )
                 prompt_parts.append(text)
                 continue
@@ -403,6 +435,10 @@ def run_analysis(
             "damage_score": DAMAGE_SCORE_THRESHOLD,
             "damage_ocr": DAMAGE_OCR_THRESHOLD,
             "overlap_iou": OVERLAP_IOU_THRESHOLD,
+            "page_ocr_primary_confidence": 0.45,
+            "page_ocr_fallback_confidence": 0.05,
+            "page_ocr_fallback_source": ocr_box_source,
+            "page_ocr_box_count": len(ocr_boxes),
         },
         "damage_regions": damage_regions,
         "final_restore_generated": False,
