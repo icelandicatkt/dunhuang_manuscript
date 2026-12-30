@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE="${DUNHUANG_BASE:-/path/to/dunhuang-autohdr}"
+BASE="${DUNHUANG_BASE:-/root/autodl-tmp/dunhuang-autohdr}"
 REPO="$BASE/SOURCE/server_app/repo"
 PYTHON="$BASE/RUNTIME/envs/dunhuang-backend/bin/python3"
 PID_DIR="$BASE/RUNTIME/pids"
