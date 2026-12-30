@@ -20,7 +20,7 @@ from .candidate_exporter import finalize_candidate_bundle
 from .common import file_sha256, load_json
 
 
-BASE = Path(os.environ.get("DUNHUANG_BASE", "/path/to/dunhuang-autohdr"))
+BASE = Path(os.environ.get("DUNHUANG_BASE", "/root/autodl-tmp/dunhuang-autohdr"))
 CASE_ROOT = Path(os.environ.get("CASE_ROOT", BASE / "DATA/cases"))
 STATE_DB = Path(os.environ.get("STATE_DB", BASE / "RAG/state/dunhuang.sqlite3"))
 AUTOHDR_SOURCE = Path(os.environ.get("AUTOHDR_SOURCE", BASE / "SOURCE/src/AutoHDR"))
