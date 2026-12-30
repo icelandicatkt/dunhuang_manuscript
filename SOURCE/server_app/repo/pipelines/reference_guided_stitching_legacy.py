@@ -210,7 +210,7 @@ def main() -> int:
     repo_root = Path(args.repo_root).resolve()
     sys.path.insert(0, str(repo_root))
     from pipelines.rejoin import RejoinPipeline
-    checkpoint = Path(args.checkpoint).resolve() if args.checkpoint else Path("/path/to/dunhuang-autohdr/MODELS/weights/rejoin.pth")
+    checkpoint = Path(args.checkpoint).resolve() if args.checkpoint else Path("/root/autodl-tmp/dunhuang-autohdr/MODELS/weights/rejoin.pth")
     homology = RejoinPipeline(checkpoint, device=args.device)
     confidence, learned_pose = homology.predict_pair(fragments[0], fragments[1])
 
