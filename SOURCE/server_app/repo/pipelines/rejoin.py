@@ -17,7 +17,7 @@ class RejoinPipeline:
 
     def __init__(self, model_path: str | Path | None = None, device: str = "auto"):
         self.device = pick_device(device)
-        ckpt_path = Path(model_path or "/path/to/dunhuang-autohdr/MODELS/weights/rejoin.pth")
+        ckpt_path = Path(model_path or "/root/autodl-tmp/dunhuang-autohdr/MODELS/weights/rejoin.pth")
 
         if ckpt_path.exists():
             (self.backbone, self.classifier, self.pose_regressor), self.model_config = (
