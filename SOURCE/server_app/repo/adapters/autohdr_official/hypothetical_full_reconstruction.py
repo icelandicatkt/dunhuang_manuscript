@@ -88,7 +88,7 @@ def build_groups(regions: list[dict], width: int, height: int) -> list[dict]:
 
 def fallback_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     candidates = (
-        Path("/path/to/dunhuang-autohdr/RUNTIME/AutoHDR_official_run/ckpt/simhei.ttf"),
+        Path("/root/autodl-tmp/dunhuang-autohdr/RUNTIME/AutoHDR_official_run/ckpt/simhei.ttf"),
         Path("/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"),
         Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
     )
