@@ -21,7 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .db import SCHEMA_VERSION, StateStore, utcnow
 
 
-BASE = Path(os.environ.get("DUNHUANG_BASE", "/path/to/dunhuang-autohdr"))
+BASE = Path(os.environ.get("DUNHUANG_BASE", "/root/autodl-tmp/dunhuang-autohdr"))
 RAG_ROOT = Path(os.environ.get("RAG_ROOT", BASE / "RAG/rag_v2/current"))
 RAG_RUNTIME = RAG_ROOT / "rag_v2_runtime"
 CASE_ROOT = Path(os.environ.get("CASE_ROOT", BASE / "DATA/cases"))
